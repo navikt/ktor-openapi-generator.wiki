@@ -1,3 +1,8 @@
+# Setup
+
+To setup the library in the ktor context, a few initial informations must be registered.
+
+## Minimal configuration
 ```kotlin
 install(OpenAPIGen) {
     // basic info
@@ -25,5 +30,15 @@ install(OpenAPIGen) {
 // Content negociation is required
 install(ContentNegotiation) {
     jackson()
+}
+```
+
+## Routing
+
+Enable routing in an `Application` or `Routing` context
+
+```kotlin
+apiRouting {
+  // declare routes here as you would in ktor, with specified types
 }
 ```
