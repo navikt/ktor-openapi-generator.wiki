@@ -22,6 +22,7 @@ install(OpenAPIGen) {
     }
 }
 
+// Content negociation is required
 install(ContentNegotiation) {
     jackson()
 }
