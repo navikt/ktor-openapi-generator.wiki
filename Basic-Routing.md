@@ -31,7 +31,7 @@ inside the `apiRouting` as described in [Setup](https://github.com/papsign/Ktor-
 ```kotlin
     @Path("string/{a}") // `@Path` works like the ktor Locations api `@Location`, if it is declared in a route, it will append the path to the one in the context
     data class StringParam(
-        @PathParam("A simple String Param") val a: String,
+        @PathParam("A simple String Param", PathParamStyle.matrix) val a: String, // You can provide a parameter style hint
         @QueryParam("Optional String") val optional: String? // Nullable Types are optional 
     )
 ```
