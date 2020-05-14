@@ -2,7 +2,7 @@
 
 ## Setup
 ```kotlin
-install(OpenAPIGen) {
+application.install(OpenAPIGen) {
     // basic info
     info {
         version = "0.0.1"
@@ -26,7 +26,7 @@ install(OpenAPIGen) {
     })
 }
 
-apiRouting {
+application.apiRouting {
 // routing goes here
 }
 ```
