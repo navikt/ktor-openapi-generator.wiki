@@ -31,6 +31,20 @@ apiRouting {
 }
 ```
 
+## Expose the OpenAPI.json and swager-ui
+
+```kotlin
+application.routing {
+    get("/openapi.json") {
+        call.respond(application.openAPIGen.api.serialize())
+    }
+    get("/") {
+        call.respondRedirect("/swagger-ui/index.html?url=/openapi.json", true)
+    }
+}
+```
+
+
 ## Routing
 ```kotlin
     get<ParameterType, ResponseType> { params ->       // get request on '/' because no path is specified
