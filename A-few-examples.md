@@ -71,6 +71,50 @@ route("a") {
     }
 }
 ```
+## Parameters
+You may have noticed the `ParameterType` or `Params` in the `get` and `post` handlers, these allow to configure the parameters.
+### Path Parameters:
+```kotlin
+@Path("{a}")
+data class LongParam(@PathParam("A simple Long Param") val a: Long)
+
+data class StringParam(@PathParam("A simple String Param") val str: Long)
+
+route("someroute") {
+    get<LongParam, ResponseType> { params ->  // get request on '/someroute/{a}'
+        respond(ResponseType(...))
+    }
+}
+route("{str}") {
+    get<StringParam, ResponseType> { params ->  // get request on '/{str}', str will be the string 
+        respond(ResponseType(...))
+    }
+}
+```
+Note that the name of the parameter's field must be the one in the brackets, if you have multiple ones it is undefined behavior.
+
+### Query Parameters:
+```kotlin
+data class LongParam(@QueryParam("A simple Long Param") val a: Long)
+
+route("someroute") {
+    get<LongParam, ResponseType> { params ->  // get request on '/someroute/?a='
+        respond(ResponseType(...))
+    }
+}
+```
+### Header Parameters:
+```kotlin
+data class LongParam(@HeaderParam("A simple Long Param") val `A-HEADER`: Long)
+
+route("someroute") {
+    get<LongParam, ResponseType> { params ->  // get request on '/someroute', and expects a header 'A-HEADER'
+        respond(ResponseType(...))
+    }
+}
+```
+### Styles
+All Parameter annotations have a `style` optional parameter that allows you to specify the style according to spec.
 
 ## Exceptions and multiple responses
 
