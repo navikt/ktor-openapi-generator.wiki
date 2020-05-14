@@ -1,5 +1,36 @@
 # A few Examples
 
+## Setup
+```kotlin
+install(OpenAPIGen) {
+    // basic info
+    info {
+        version = "0.0.1"
+        title = "Test API"
+        description = "The Test API"
+        contact {
+            name = "Support"
+            email = "support@test.com"
+        }
+    }
+    // describe the server, add as many as you want
+    server("http://localhost:8080/") {
+        description = "Test server"
+    }
+    //optional custom schema object namer
+    replaceModule(DefaultSchemaNamer, object: SchemaNamer {
+        val regex = Regex("[A-Za-z0-9_.]+")
+        override fun get(type: KType): String {
+           return type.toString().replace(regex) { it.value.split(".").last() }.replace(Regex(">|<|, "), "_")
+        }
+    })
+}
+
+apiRouting {
+// routing goes here
+}
+```
+
 ## Routing
 ```kotlin
     get<ParameterType, ResponseType> { params ->       // get request on '/' because no path is specified
